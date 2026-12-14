@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Inertial-JEPA (In-JEPA), please cite the associated AAAI 2027 paper."
+title: "Inertial-JEPA: Efficient Object-Centric World Modeling Based on Inertial Residuals"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/TianchiXu1/injepa"
+authors:
+  - { family-names: Xu, given-names: Tianchi }
+  - { family-names: Zhong, given-names: Yuanxin }
+  - { family-names: Zhao, given-names: Wenbo }
+  - { family-names: Wang, given-names: Zhecheng }
+preferred-citation:
+  type: conference-paper
+  title: "Inertial-JEPA: Efficient Object-Centric World Modeling Based on Inertial Residuals"
+  year: 2027
+  conference:
+    name: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)"
+  authors:
+    - { family-names: Xu, given-names: Tianchi }
+    - { family-names: Zhong, given-names: Yuanxin }
+    - { family-names: Zhao, given-names: Wenbo }
+    - { family-names: Wang, given-names: Zhecheng }

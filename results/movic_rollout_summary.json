@@ -1,0 +1,22 @@
+{
+  "schema_version": "movic-rollout-summary-v1",
+  "method": "In-JEPA",
+  "source": {
+    "path": "results/movic_rollout.csv",
+    "data_rows": 2125,
+    "videos": 125,
+    "steps_per_video": 17
+  },
+  "aggregates": {
+    "per_frame_hungarian_mse_mean": 0.08997953556568555,
+    "final_step_per_frame_hungarian_mse_mean": 0.11345960780579945
+  },
+  "protocol": {
+    "partition": "history_holdout",
+    "training_seed": 42,
+    "history_frames": 7,
+    "recursive_steps": 17,
+    "interval": "95% percentile bootstrap across videos with 5,000 draws"
+  },
+  "checkpoint_sha256": "567c3789ba1fa24909fc6ed7373a4b0d66d386041c0463bc19826d2a6642dd54"
+}

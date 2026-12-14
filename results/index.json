@@ -1,0 +1,34 @@
+{
+  "schema_version": "injepa-result-index-v1",
+  "claims": [
+    {
+      "paper_result": "CLEVRER learned-mixer accuracy for K=4",
+      "record": "results/clevrer_learned_mixer_counts.json",
+      "source_code": [
+        "scripts/reproduce_tables.py"
+      ],
+      "included_evidence": "Question counts by video for all 5,000 validation videos, plus aggregate answer-option counts from the same predictor and reader run.",
+      "raw_result": "results/clevrer_validation_counts_by_video.csv"
+    },
+    {
+      "paper_result": "Push-T planning success for In-JEPA",
+      "record": "results/pusht_summary.json",
+      "source_code": [
+        "scripts/reproduce_tables.py",
+        "experiments/pusht_evaluation/evaluate.py"
+      ],
+      "included_evidence": "50 binary outcomes from one trained checkpoint and one planning evaluation.",
+      "raw_result": "results/pusht_trials.jsonl"
+    },
+    {
+      "paper_result": "MOVi-C In-JEPA recursive forecast curve",
+      "record": "results/movic_rollout_summary.json",
+      "raw_result": "results/movic_rollout.csv",
+      "source_code": [
+        "scripts/reproduce_tables.py",
+        "scripts/reproduce_figures.py"
+      ],
+      "included_evidence": "Per-frame Hungarian MSE on 125 holdout videos across 17 forecast steps, from one trained checkpoint."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "clevrer-injepa-v1",
+  "status": "VideoSAUR interaction-aware predictor and downstream QA settings",
+  "data": {
+    "slot_pkl_sha256": "a14c41cdef02bb273918062590e6258d8c111086f61b6eac76aa42e19206738c",
+    "full_window_count": 970000,
+    "full_ordered_sample_uid_sha256": "ba64cfd37ec0dfb2bf9a2f10825c84fec6f49aeb62fa00b6615dd64b900ee259",
+    "selected_window_count": 19058,
+    "selected_manifest_file_sha256": "93c7d73df6d8c3cb78f599b591ec32a7800906a28cfae7a43c649c39f972596f",
+    "selection_rule": "interaction-aware selection from CLEVRER event annotations",
+    "miner_source": "experiments/clevrer_interaction_sampling/src/select_training_windows.py"
+  },
+  "predictor": {
+    "history_frames": 6,
+    "pred_frames": 10,
+    "frameskip": 2,
+    "num_slots": 7,
+    "slot_dim": 128,
+    "depth": 6,
+    "heads": 16,
+    "effective_head_width": 8,
+    "mlp_dim": 2048,
+    "dropout": 0.1,
+    "base_trainable_parameters": 3592064,
+    "mixer": "bias-free learned Q/K/V",
+    "mixer_trainable_parameters": 49152,
+    "placement": "token_concat",
+    "max_residual_tokens": 4,
+    "selector": "Uniform{0,1,2,3,4}, keyed by training seed, epoch, and sample_uid",
+    "training_seed": 42,
+    "batch_size": 256,
+    "epochs": 30,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "scheduler": "none",
+    "precision": "FP32; AMP disabled; TF32 disabled",
+    "sdpa_backend": "math",
+    "optimizer_steps": 2220,
+    "checkpoint_selection": "final epoch only",
+    "residual_tokens_at_downstream_rollout": false
+  },
+  "downstream": {
+    "reader": "ALOE/VQA third-party runtime",
+    "reader_training_seed": 42,
+    "fixed_start_seed_hex": "0x13526B0",
+    "reader_epochs": 400,
+    "reader_precision": "FP16"
+  },
+  "source_bindings": {
+    "predictor_model": {
+      "path": "src/slot_predictor.py"
+    },
+    "trainer": {
+      "path": "src/train/train_clevrer.py"
+    },
+    "statistics_fitter": {
+      "path": "scripts/clevrer/fit_inertial_residual_stats.py"
+    },
+    "clean_rollout": {
+      "path": "scripts/clevrer/evaluate_clevrer.py"
+    }
+  },
+  "required_inputs": [
+    "The experiment requires frozen slots, a training-only normalization sidecar, and the selected window manifest.",
+    "The reader and evaluator require an external ALOE/VQA runtime."
+  ]
+}

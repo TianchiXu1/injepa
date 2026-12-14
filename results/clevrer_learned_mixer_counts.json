@@ -1,0 +1,58 @@
+{
+  "schema_version": "clevrer-reported-counts-v1",
+  "method": "In-JEPA, interaction-aware 19,058-window subset, max residual-token count 4",
+  "scope": {
+    "predictor_training_seed": 42,
+    "aloe_training_seed": 42,
+    "number_of_predictor_training_runs_in_reported_value": 1,
+    "number_of_evaluation_starts_in_reported_value": 1,
+    "training_windows": 19058,
+    "optimizer_steps": 2220,
+    "fixed_start_seed_hex": "0x13526b0",
+    "evaluation_start_policy": "fixed_per_question_start"
+  },
+  "metrics": {
+    "descriptive_accuracy": {
+      "correct": 51212,
+      "total": 54990,
+      "percent_reported": 93.13
+    },
+    "explanatory_accuracy_per_option": {
+      "correct": 29890,
+      "total": 30697,
+      "percent_reported": 97.37
+    },
+    "explanatory_accuracy_per_question": {
+      "correct": 7870,
+      "total": 8488,
+      "percent_reported": 92.72
+    },
+    "predictive_accuracy_per_option": {
+      "correct": 6647,
+      "total": 7114,
+      "percent_reported": 93.44
+    },
+    "predictive_accuracy_per_question": {
+      "correct": 3116,
+      "total": 3557,
+      "percent_reported": 87.6
+    },
+    "counterfactual_accuracy_per_option": {
+      "correct": 29593,
+      "total": 33051,
+      "percent_reported": 89.54
+    },
+    "counterfactual_accuracy_per_question": {
+      "correct": 6638,
+      "total": 9333,
+      "percent_reported": 71.12
+    },
+    "overall_accuracy": {
+      "correct": 68836,
+      "total": 76368,
+      "percent_reported": 90.14
+    }
+  },
+  "audit_status": "Correct and total counts from one predictor and reader run. Per-answer predictions and the trained ALOE reader are separate inputs.",
+  "paper_location": "Interaction-aware token concatenation with a learned mixer and maximum residual-token budget K=4."
+}

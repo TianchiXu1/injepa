@@ -1,0 +1,216 @@
+{
+  "schema_version": "pusht_predictor_transfer_train.v1",
+  "experiment_id": "injepa_pusht",
+  "data": {
+    "embedding": {
+      "path": "/ABSOLUTE/PATH/TO/pusht_videosaur_slots.pkl",
+      "sha256": "d4c48a9754a1532337364daa007439f07a2343f671bdd1c9266fe23f5f572f85",
+      "size_bytes": 4791988887
+    },
+    "action": {
+      "path": "/ABSOLUTE/PATH/TO/pusht_expert_action_meta.pkl",
+      "sha256": "689017a83005416336580156fb1a3a7cb4f9d54437d892a4dd1958d301dc4003",
+      "size_bytes": 19715803
+    },
+    "proprio": {
+      "path": "/ABSOLUTE/PATH/TO/pusht_expert_proprio_meta.pkl",
+      "sha256": "1c7ab0c4da9548e97823ab96a93513cccc95b17730818017a742b4f1477ca4a3",
+      "size_bytes": 38432305
+    },
+    "state": {
+      "path": "/ABSOLUTE/PATH/TO/pusht_expert_state_meta.pkl",
+      "sha256": "69e76c0382a3a79d7631ac864cc4d9e41fda9715f037eddde19777a78467aa01",
+      "size_bytes": 66506986
+    }
+  },
+  "equal_setting": {
+    "history_size": 3,
+    "num_preds": 1,
+    "frameskip": 5,
+    "visual_slots": 4,
+    "slot_dim": 128,
+    "action_dim": 2,
+    "proprio_dim": 4,
+    "num_masked_slots": 0,
+    "batch_size": 256,
+    "num_workers": 10,
+    "drop_last": true,
+    "shuffle": true,
+    "pin_memory": true,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "expected_train_samples": 1981721,
+    "expected_val_samples": 2115,
+    "expected_train_batches_per_epoch": 7741,
+    "expected_val_batches": 9,
+    "expected_seen_samples": 59450880
+  },
+  "predictor": {
+    "depth": 6,
+    "heads": 16,
+    "dim_head": 64,
+    "mlp_dim": 2048,
+    "dropout": 0.1,
+    "future_action_conditioning": false
+  },
+  "optimization": {
+    "type": "AdamW",
+    "predictor_lr": 0.0005,
+    "proprio_encoder_lr": 0.0005,
+    "action_encoder_lr": 0.0005,
+    "weight_decay": 0.01,
+    "scheduler_type": "CosineAnnealingLR",
+    "scheduler_t_max": 232230,
+    "scheduler_eta_min": 0.0,
+    "scheduler_interval": "step",
+    "frequency": 1
+  },
+  "trainer": {
+    "max_epochs": 30,
+    "accelerator": "gpu",
+    "devices": 1,
+    "precision": "32-true",
+    "log_every_n_steps": 1,
+    "num_sanity_val_steps": 1
+  },
+  "reproducibility": {
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "require_pythonhashseed": true,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "float32_matmul_precision": "highest"
+  },
+  "videosaur": {
+    "load_weights_sha256": "880712703b17c97b11f55d4d65d98b07ffffd99b23a847748c3d4801fd326e22",
+    "dummy_optimizer": {
+      "lr": 0.0001,
+      "lr_scheduler": {
+        "decay_steps": 100000,
+        "name": "exp_decay_with_warmup",
+        "warmup_steps": 2000
+      },
+      "name": "Adam"
+    },
+    "model": {
+      "decoder": {
+        "allocator": {
+          "dim": 128,
+          "memory_dim": 128,
+          "n_blocks": 3,
+          "n_heads": 4,
+          "name": "TransformerEncoder"
+        },
+        "embed_dim": 128,
+        "inp_dim": 128,
+        "n_patches": 196,
+        "name": "SlotMixerDecoder",
+        "outp_dim": 580,
+        "pos_embed_mode": "add",
+        "renderer": {
+          "final_activation": true,
+          "hidden_dims": [
+            1024,
+            1024
+          ],
+          "inp_dim": 128,
+          "name": "MLP",
+          "outp_dim": 1024
+        },
+        "renderer_dim": 1024,
+        "use_layer_norms": true
+      },
+      "encoder": {
+        "backbone": {
+          "features": [
+            "vit_block12",
+            "vit_block_keys12"
+          ],
+          "frozen": true,
+          "model": "vit_small_patch14_dinov2.lvd142m",
+          "name": "TimmExtractor",
+          "pretrained": false
+        },
+        "output_transform": {
+          "hidden_dim": 768,
+          "inp_dim": 384,
+          "layer_norm": true,
+          "name": "networks.two_layer_mlp",
+          "outp_dim": 128
+        }
+      },
+      "grouper": {
+        "inp_dim": 128,
+        "n_iters": 2,
+        "name": "SlotAttention",
+        "slot_dim": 128,
+        "use_mlp": false
+      },
+      "initializer": {
+        "dim": 128,
+        "n_slots": 4,
+        "name": "RandomInit"
+      },
+      "input_type": "video",
+      "latent_processor": {
+        "first_step_corrector_args": {
+          "n_iters": 3
+        }
+      },
+      "load_weights": "/ABSOLUTE/PATH/TO/pusht_videosaur_encoder.ckpt",
+      "loss_weights": {
+        "loss_featrec": 1.0,
+        "loss_timesim": 0.1
+      },
+      "losses": {
+        "loss_featrec": {
+          "name": "MSELoss",
+          "pred_dims": [
+            0,
+            384
+          ]
+        },
+        "loss_timesim": {
+          "name": "CrossEntropyLoss",
+          "pred_dims": [
+            384,
+            580
+          ],
+          "remove_last_n_frames": 1,
+          "target_key": "encoder.vit_block_keys12",
+          "target_transform": {
+            "name": "utils.FeatureTimeSimilarity",
+            "softmax": true,
+            "temperature": 0.15,
+            "threshold": 0.0
+          }
+        }
+      },
+      "mask_resizers": null,
+      "masks_to_visualize": null,
+      "modules_to_load": "None",
+      "predictor": {
+        "dim": 128,
+        "n_blocks": 1,
+        "n_heads": 4,
+        "name": "networks.TransformerEncoder"
+      },
+      "target_encoder": null,
+      "target_encoder_input": null,
+      "visualize": true,
+      "visualize_every_n_steps": 10000
+    }
+  },
+  "residual_tokens": {
+    "num_masked_slots": 0,
+    "residual_history_indices": [
+      0,
+      1,
+      2
+    ],
+    "normalization_path": "configs/pusht_residual_stats.json"
+  }
+}

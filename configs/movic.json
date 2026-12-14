@@ -1,0 +1,59 @@
+{
+  "schema_version": "injepa-movic-v1",
+  "status": "In-JEPA on the 125-video validation holdout",
+  "data": {
+    "dataset": "MOVi-C",
+    "train_videos": 9737,
+    "validation_videos": 250,
+    "history_holdout_videos": 125,
+    "history_holdout_ordered_ids_sha256": "1f2000f7df419a759c84d15cbfc1e76895f501e786d162102202be8c33a26ad9",
+    "slot_pkl_sha256": "01720a93a3767a90a566e7cda6cb9b163aa738153cac6144ef3d08522a5d049d",
+    "split_manifest": "manifests/movic/rollout_holdout.json"
+  },
+  "training": {
+    "history_frames": 7,
+    "pred_frames": 1,
+    "frameskip": 1,
+    "num_slots": 11,
+    "slot_dim": 128,
+    "train_windows": 165529,
+    "validation_windows": 4250,
+    "batch_size": 256,
+    "drop_last": true,
+    "training_seed": 42,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "scheduler": "none",
+    "precision": "FP32 manual loop",
+    "updates": 20520,
+    "checkpoint_selection": "final update only",
+    "residual_token_count": "Uniform{0,1,2,3,4}",
+    "residual_tokens_at_rollout": false,
+    "sdpa_backend": "math"
+  },
+  "evaluation": {
+    "partition": "history_holdout",
+    "observed_frames": 7,
+    "recursive_steps": 17,
+    "target_frames_one_based": [
+      8,
+      24
+    ],
+    "primary_metric": "per_frame_hungarian_mse",
+    "bootstrap_seed": "0x1352777",
+    "bootstrap_draws": 5000,
+    "reference_checkpoint_id": "567c3789ba1fa24909fc6ed7373a4b0d66d386041c0463bc19826d2a6642dd54",
+    "evaluation_unit": "video ID and rollout step"
+  },
+  "source_bindings": {
+    "trainer": {
+      "path": "src/train/train_movic.py"
+    },
+    "raw_results": {
+      "path": "results/movic_rollout.csv"
+    },
+    "evaluator": {
+      "path": "experiments/movic_pipeline/scripts/evaluate_movic.py"
+    }
+  }
+}

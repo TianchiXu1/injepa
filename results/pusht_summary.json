@@ -1,0 +1,21 @@
+{
+  "schema_version": "pusht-injepa-trial-summary-v1",
+  "method": "In-JEPA",
+  "training": {
+    "training_seed": 42,
+    "checkpoint_sha256": "d36d06e5a1ee2090d53bae0aff5ad0d975d28f3fd4a7e50cecceb7ec517ad2a2",
+    "encoder_sha256": "880712703b17c97b11f55d4d65d98b07ffffd99b23a847748c3d4801fd326e22",
+    "residual_policy": "four visual residual tokens at training and causal planning time"
+  },
+  "evaluation": {
+    "successes": 46,
+    "trials": 50,
+    "success_rate": 0.92,
+    "manifest_path": "manifests/pusht/evaluation.jsonl",
+    "manifest_sha256": "301a80d5c71838804eb45efe43e45851550bd34b952886157084e3fe163103e6",
+    "result_path": "results/pusht_trials.jsonl",
+    "seed": 1,
+    "dataset_hash": "313a6631dde3a20f6540aca2521f5c41e49a3c5fa5bba04e76f50999bc987e10"
+  },
+  "scope_note": "One trained checkpoint and one planning evaluation of 50 trajectories."
+}
